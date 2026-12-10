@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Cave d'Adrien — Aide à la vente du vin (Méribel, hiver)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7a1f2e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f6f2ec;--surface:#fff;--ink:#241c1a;--muted:#6f625c;--line:#e3dad0;--accent:#7a1f2e;--accent-ink:#fff;--sunk:#efe8de;--ok:#2f6b3a;--warn:#a86a00}
+@media(prefers-color-scheme:dark){:root{--bg:#171212;--surface:#221b1b;--ink:#f1e9e4;--muted:#a99b94;--line:#3a2f2f;--accent:#d56b7e;--accent-ink:#1a0d10;--sunk:#2b2222;--ok:#7cc48a;--warn:#e0a94a}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:78px;overflow-x:hidden}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 14px 8px;border-bottom:1px solid var(--line)}
+header h1{font-size:19px;color:var(--accent)}
+header small{color:var(--muted)}
+.mode{display:flex;gap:6px;margin-top:8px}
+.mode button{flex:1;padding:9px 6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;font-weight:600;font-size:14px}
+.mode button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+main{padding:12px 14px;max-width:760px;margin:auto}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--surface);border-top:1px solid var(--line);z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;color:var(--muted);padding:9px 2px 8px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+nav button span{font-size:19px;line-height:1}
+nav button.on{color:var(--accent);font-weight:700}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;white-space:nowrap}
+.chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin:10px 0}
+.card h3{font-size:16px;line-height:1.25}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.price{font-weight:700;color:var(--accent);white-space:nowrap;text-align:right}
+.price small{display:block;color:var(--muted);font-weight:400;font-size:11px}
+.sub{color:var(--muted);font-size:13px;margin-top:2px}
+.q{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:var(--sunk);font-size:15px}
+.q b{color:var(--accent)}
+.det{display:none;margin-top:10px;font-size:14.5px}
+.card.open .det{display:block}
+.det p{margin:7px 0}
+.det .k{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tag{font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--sunk);color:var(--muted)}
+.tag.m{background:var(--accent);color:var(--accent-ink)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.links a{font-size:13px;padding:7px 11px;border:1px solid var(--accent);color:var(--accent);border-radius:9px;text-decoration:none}
+.star{border:0;background:none;font-size:22px;color:var(--muted);padding:0 2px;line-height:1}
+.star.on{color:var(--warn)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0}
+.box h2{font-size:18px;color:var(--accent);margin-bottom:6px}
+.box h3{font-size:15px;margin:12px 0 4px}
+.box ul{margin:6px 0;padding-left:20px}
+.box li{margin:3px 0}
+.hint{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:7px 5px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);text-transform:uppercase}
+.sel label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.btn{display:block;width:100%;margin-top:12px;padding:12px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:16px}
+.warn{color:var(--warn);font-size:12.5px}
+.temp span{display:inline-block;padding:3px 9px;border-radius:8px;margin:2px;font-weight:700;font-size:13px;background:var(--sunk)}
+@media(min-width:700px){body{font-size:17px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🍷 La cave d'Adrien — aide à la vente</h1>
+  <small>Carte d'hiver · Méribel · tape un vin pour le détail</small>
+  <div class="mode" id="mode">
+    <button data-m="midi">⚡ Service du MIDI</button>
+    <button data-m="soir">🕯️ Service du SOIR</button>
+  </div>
+</header>
+<main id="main"></main>
+<nav id="nav">
+  <button data-t="carte"><span>📖</span>Carte</button>
+  <button data-t="choisir"><span>🎯</span>Choisir</button>
+  <button data-t="plats"><span>🍽️</span>Accords</button>
+  <button data-t="methode"><span>👃</span>Méthode</button>
+  <button data-t="scripts"><span>💬</span>Phrases</button>
+  <button data-t="sources"><span>🔗</span>Sources</button>
+</nav>
+
+<script>
+/* ============ DONNÉES ============ */
+const CATS=[
+["champ","Champagne"],["savoie","Savoie"],["bdxrouge","Bordeaux"],["bdxpt","Bordeaux 37,5 cl"],
+["bgn","Bourgogne"],["rhone","Vallée du Rhône"],["lang","Languedoc"],["ital","Italie"],["prov","Provence & Corse"],
+["verre","Au verre"],["magnum","Magnums"]];
+const COL={ef:"Bulles",bl:"Blanc",ro:"Rouge",rs:"Rosé"};
+const URLS={
+ drappier:"https://www.champagne-drappier.com",lanson:"https://www.lanson.com",palmer:"https://www.chateau-palmer.com",
+ pape:"https://www.chateau-pape-clement.com",cheval:"https://www.chevalblanc.com",conseillante:"https://www.la-conseillante.com",
+ lynch:"https://www.lynchbages.com",beychevelle:"https://www.beychevelle.com",angelus:"https://www.angelus.com",
+ montrose:"https://www.chateau-montrose.com",latour:"https://www.louislatour.com",jadot:"https://www.louisjadot.com",
+ jaboulet:"https://www.jaboulet.com",minuty:"https://www.minuty.com"};
+/* [cat,nom,appellation,millésime,prix75,prix37.5,couleur,cépage,MIDI,SOIR,accords,tags,garde,producteur,site,flags,temp] */
+const W=[
+// ---- CHAMPAGNE
+["champ","Drappier — Brut sans sulfite ajouté","Champagne (Aube, Urville)","NV",90,0,"ef","Pinot noir dominant","Un champagne pur, sans soufre ajouté : frais, fruité, très digeste.","Maison familiale de la Côte des Bar, spécialiste du Pinot noir. Ici aucun soufre ajouté : le fruit est net, la bulle fine, la finale fraîche et propre. Un champagne « sans fatigue » qui accompagne tout le repas, même le fromage de Savoie.","Apéritif, poisson, Beaufort jeune, fruits de mer","apero,poisson,fromage","À boire maintenant","Champagne Drappier","drappier","m,v,b","6–8 °C"],
+["champ","Lanson — Black Reserve Extra Brut","Champagne (Reims)","NV",110,0,"ef","Assemblage Pinot noir / Chardonnay / Meunier","Vif, droit, peu sucré : le champagne qui réveille le palais à l’apéro.","Lanson est connue pour ne pas faire la fermentation malolactique : c’est ce qui donne ce style tendu et frais. « Black Reserve » = beaucoup de vins de réserve, donc de la rondeur malgré le dosage bas (Extra Brut). Citron confit, brioche, finale nerveuse.","Apéritif, fruits de mer, poisson, fromages à pâte dure","apero,poisson,fromage","À boire maintenant","Champagne Lanson","lanson","m","6–8 °C"],
+["champ","Drappier — Cuvée Clarévallis BIO","Champagne (Aube, Urville)","NV",105,0,"ef","Cuvée bio","Le champagne bio de la maison : fruité, plus rond, à l’aise à table.","Clarévallis rappelle l’abbaye cistercienne de Clairvaux, toute proche d’Urville : les moines ont planté la vigne ici il y a 900 ans. Cuvée issue de l’agriculture biologique, ample et gourmande. Bonne histoire à raconter au client qui aime les vins « propres ».","Apéritif, volaille, poisson crème, fromages","apero,poisson,volaille","À boire maintenant","Champagne Drappier","drappier","b,d","6–8 °C"],
+["champ","Drappier — Rosé Brut BIO (millésime lu : 2010)","Champagne (Aube)","2010",95,0,"ef","Pinot noir (rosé)","Un rosé bio gourmand, fruits rouges : parfait pour les dames et les desserts.","Rosé de la Côte des Bar, région du Pinot noir : fruit rouge croquant, bulle fine. Peut passer de l’apéritif au dessert aux fruits rouges. Millésime à re-vérifier sur la carte papier (flou sur la photo).","Apéritif, charcuterie fine, dessert fruits rouges, sushis","apero,dessert","À boire maintenant","Champagne Drappier","drappier","b,d","6–8 °C"],
+["champ","Drappier — Cuvée Général de Gaulle","Champagne (Aube)","NV",145,0,"ef","Pinot noir / Chardonnay","Le champagne du Général : une belle histoire et un vin plein et profond.","Drappier fournissait le Général de Gaulle, de Colombey-les-Deux-Églises à quelques kilomètres : la cuvée lui rend hommage. Style plus vineux et plus ample (élevage en partie sous bois, à confirmer sur la fiche du domaine). Se sert aussi sur le plat.","Volaille, veau, poisson en sauce, fromages affinés","poisson,volaille,fete","À boire maintenant","Champagne Drappier","drappier","p,d","8–10 °C"],
+["champ","Lanson — Blanc de Blancs","Champagne (Reims)","NV",150,0,"ef","100 % Chardonnay","100 % chardonnay : tendu, citronné, minéral. Le champagne « de fête » élégant.","Un blanc de blancs, donc uniquement du Chardonnay. Droit, salin, agrumes et craie. À servir sur les huîtres, le poisson ou un apéritif chic.","Huîtres, crustacés, poisson cru, Beaufort","apero,poisson,fete","À boire maintenant ou 3 ans","Champagne Lanson","lanson","p","6–8 °C"],
+["champ","Lanson — Vintage 2014","Champagne (Reims)","2014",170,0,"ef","Millésimé","Un millésimé 2014 : plus profond, parfait pour un moment spécial.","Champagne de millésime = une seule année, et une longue maturation sur lies, qui donne des notes de brioche, miel, fruits secs. Toujours sans malolactique chez Lanson : l’équilibre reste frais malgré l’âge.","Poisson noble, volaille, fromages affinés, apéritif festif","fete,poisson,volaille","À boire maintenant","Champagne Lanson","lanson","p","8–10 °C"],
+// ---- SAVOIE
+["savoie","Apremont — Clos St André","Apremont (Savoie)","NV",38,0,"bl","Jacquère","Le blanc de la fondue : léger, frais, qui ne fatigue pas.","Apremont = cépage Jacquère, léger en alcool, vif, notes d’agrumes et de fleurs blanches. C’est LE vin qui « coupe » le gras du fromage : parfait pour fondue, raclette, tartiflette. Existe aussi en magnum (150 cl) pour les grandes tablées.","Fondue, raclette, tartiflette, fromages de Savoie","fondue,raclette,tartiflette,fromage,apero","À boire maintenant","Domaine du Clos St André (à confirmer)","","m,v,s","8–10 °C"],
+["savoie","Chignin-Bergeron — Roussanne, Domaine Ravier","Chignin-Bergeron (Savoie)","NV",45,0,"bl","Roussanne (« Bergeron »)","Un blanc savoyard riche et rond, abricot et amande : celui qui surprend.","Dans la région de Chignin, la Roussanne s’appelle Bergeron. Le vin est plus gras, plus solaire que les autres blancs de Savoie : abricot sec, amande, miel. Super avec poissons du lac en sauce ou fondue riche.","Poisson de lac, volaille à la crème, fondue, Beaufort","poisson,fondue,fromage,volaille","À boire maintenant","Domaine Ravier","","d,s,v","10–12 °C"],
+["savoie","Or Blanc — Domaine F. Trosset","Vin de Savoie","NV",33,0,"bl","À confirmer (blanc de Savoie)","Un blanc de Savoie du domaine Trosset : frais, simple, prix doux.","Le Domaine Fabien Trosset est à Arbin, village de la Mondeuse. Cuvée blanche d’entrée de gamme du domaine : parfaite pour la table pressée qui veut du local sans se ruiner.","Fondue, raclette, charcuteries, apéro","fondue,raclette,apero","À boire maintenant","Domaine Fabien Trosset","","m,v,s","8–10 °C"],
+["savoie","Roussette — Jean Masson de F. Trosset","Roussette de Savoie","NV",39,0,"bl","Altesse (Roussette)","La Roussette : plus de volume que l’Apremont, abricot, fruits secs.","Roussette = cépage Altesse, cépage noble de Savoie, avec plus de chair et de longueur. Notes d’abricot, amande, miel. À servir sur fromages de caractère (Reblochon, Beaufort affiné) ou poisson de lac.","Reblochon, Beaufort, poisson de lac, fondue","fromage,fondue,tartiflette,poisson","À boire maintenant, 3–4 ans possible","Domaine Fabien Trosset","","d,s,v","10–12 °C"],
+["savoie","Cuvée Schiste — Domaine des Ardoisières","Vin des Allobroges (Cevins)","NV",95,0,"bl","Assemblage de cépages savoyards","Le blanc « star » de Savoie : minéral, tendu, vignes en terrasses.","Les Ardoisières, vignes de Cevins sur schiste, en terrasses très pentues et reconstruites à la main : un des domaines les plus respectés des Alpes. Vin tendu, salin, fumé, très long. À proposer aux curieux qui veulent « le meilleur de la Savoie ».","Poisson, fromages affinés, apéritif exigeant","poisson,fromage,fete","À boire maintenant, 5+ ans","Domaine des Ardoisières","","p,d,s","10–12 °C"],
+["savoie","Mondeuse d’Arbin « 1952 » — Domaine Fabien Trosset","Arbin (Savoie)","NV",35,0,"ro","Mondeuse","LA mondeuse : poivrée, fruits noirs, parfaite avec charcuterie et raclette.","Mondeuse = rouge de caractère de Savoie : violette, poivre, fruits noirs, tanins souples. « 1952 » est le nom de la cuvée, pas le millésime. Le rouge le plus simple à vendre avec la raclette ou les diots.","Raclette, charcuteries, diots, viande grillée","raclette,charcuterie,viande,fondue","À boire maintenant","Domaine Fabien Trosset","","m,v,s","14–16 °C"],
+["savoie","La Belle Romaine — Domaine Genoux","Vin de Savoie","NV",38,0,"ro","À confirmer (rouge de Savoie)","Un rouge de Savoie souple et gourmand : bon choix à table de 4.","Rouge savoyard du Domaine Genoux. Cépage à confirmer auprès de la maison : prévoir un rouge frais, fruité, sans trop de tanins, qui se boit léger même avec le fromage.","Raclette, charcuterie, tartiflette","raclette,charcuterie,tartiflette","À boire maintenant","Domaine Genoux","","m,v,s","14–16 °C"],
+["savoie","La Noire 2023 — Château de Mérande","Arbin (Savoie)","2023",63,0,"ro","Mondeuse (noire) — à confirmer","Une Mondeuse haut de gamme : plus de matière, de fruit noir, plus de longueur.","Château de Mérande, domaine réputé d’Arbin. « La Noire » est la cuvée la plus ambitieuse : plus concentrée, avec épices et fruits noirs. À proposer au client qui trouve la Mondeuse classique « légère ». Jeune : carafer 30 min.","Gibier, viande rouge, fromages affinés","viande,gibier,fromage,raclette","À boire maintenant (carafer), 5 ans","Château de Mérande","","d,s","15–17 °C"],
+// ---- BORDEAUX 75cl
+["bdxrouge","Château Palmer 2010 — Margaux 3ème cru classé","Margaux","2010",1100,0,"ro","Merlot / Cabernet sauvignon / Petit verdot","Le vin de prestige : soyeux, parfumé, grand millésime. Pour une occasion.","3ème cru classé en 1855 mais joue souvent avec les premiers. Palmer a une part de Merlot exceptionnellement élevée pour Margaux : soie, violette, épices. 2010 = grand millésime, puissant et profond, maintenant ouvert. À décanter 1 h.","Agneau, bœuf, fromages affinés, gibier","viande,gibier,fete","À boire maintenant jusqu’à 2040","Château Palmer","palmer","p","16–18 °C"],
+["bdxrouge","Château Pape Clément 2015 — Pessac-Léognan, Cru classé","Pessac-Léognan","2015",270,0,"ro","Cabernet sauvignon / Merlot","Un grand Graves 2015 : fumé, charnu, beau millésime à prix correct.","Un des plus anciens vignobles de Bordeaux, planté au XIVe siècle par le futur pape Clément V. Style fumé, épicé, très plein. 2015 = année généreuse. Excellent rapport entre prestige et prix.","Viande rouge, canard, gibier, fromages","viande,gibier,fete","À boire maintenant jusqu’à 2038","Château Pape Clément","pape","p,v","16–18 °C"],
+["bdxrouge","Le Petit Cheval 2020 — St-Émilion Grand Cru","Saint-Émilion","2020",620,0,"ro","Merlot / Cabernet franc","Le second vin du fameux Cheval Blanc : rond, velouté, accessible.","Second vin du légendaire Château Cheval Blanc : l’occasion de goûter le style de la maison à un prix plus doux. Texture veloutée, fruit rouge, finesse. 2020 est jeune : carafer.","Bœuf, veau, plats en sauce, fromages","viande,fete","À boire dès maintenant (carafe) et jusqu’à 2040","Château Cheval Blanc","cheval","p,d","16–18 °C"],
+["bdxrouge","Château La Conseillante 2015 — Pomerol","Pomerol","2015",750,0,"ro","Merlot / Cabernet franc","Le plus floral et velouté de Pomerol : irrésistible, 2015 en pleine forme.","Un des grands noms de Pomerol : violette, truffe, soie. Le Merlot de Pomerol donne un vin rond, mais La Conseillante a une finesse florale particulière. 2015 est un millésime solaire et charmeur.","Filet de bœuf, volaille truffée, fromages doux","viande,fete","À boire maintenant jusqu’à 2040","Château La Conseillante","conseillante","p","16–18 °C"],
+["bdxrouge","Château Lynch-Bages 2012 — Pauillac","Pauillac","2012",390,0,"ro","Cabernet sauvignon dominant","Le Pauillac classique : cassis, cèdre, bien mûr. Le « cinquième qui joue plus haut ».","5ème cru classé, mais sa réputation est celle d’un 2ème cru. Cassis, cèdre, crayon : le Pauillac typique. 2012 : plus souple que 2010 ou 2009, déjà ouvert et prêt.","Côte de bœuf, agneau, gibier, fromages","viande,gibier,fromage","À boire maintenant","Château Lynch-Bages","lynch","p,v","16–18 °C"],
+["bdxrouge","Château Duhart-Milon 2000 — Pauillac","Pauillac","2000",370,0,"ro","Cabernet sauvignon dominant","Un 2000 à maturité : un grand Pauillac « prêt », avec 26 ans d’âge.","Du groupe Lafite Rothschild. 2000 est l’un des millésimes mythiques de Bordeaux, maintenant à maturité : cèdre, tabac, sous-bois. Très belle opportunité d’acheter un vin d’âge à prix raisonnable. Prévoir carafe douce, dépôt possible.","Agneau, gibier, fromages affinés","viande,gibier,fete","À boire maintenant (plein plateau)","Domaines Barons de Rothschild (Lafite)","","p,v,d","16–18 °C"],
+["bdxrouge","Château Beychevelle 2009 — Saint-Julien","Saint-Julien","2009",450,0,"ro","Cabernet sauvignon / Merlot","Le St-Julien élégant et ensoleillé : 2009, rond et prêt.","4ème cru classé, dit « château des amiraux » (le bateau sur l’étiquette). Tout en élégance : fruit mûr, cèdre, tanins fondus. 2009 est généreux, très abordable aujourd’hui.","Agneau, veau, fromages","viande,fromage,fete","À boire maintenant","Château Beychevelle","beychevelle","p","16–18 °C"],
+["bdxrouge","Château Angélus 2020 — St-Émilion Grand Cru","Saint-Émilion","2020",930,0,"ro","Merlot / Cabernet franc","Le grand vin de fête : puissant, parfumé, jeune — à carafer.","Premier Grand Cru Classé A, le niveau le plus élevé de Saint-Émilion. Les cloches sur l’étiquette rappellent les trois angélus audibles du vignoble. 2020 : jeune et puissant, fruit noir, épices : décanter 1 h ou le garder encore.","Viande rouge, gibier, fromages affinés","viande,fete,gibier","À carafer maintenant ; garde jusqu’à 2050","Château Angélus","angelus","p","16–18 °C"],
+// ---- BORDEAUX « pour confirmer » (37,5 / 75)
+["bdxpt","La Dame de Montrose 2011 — St-Estèphe","Saint-Estèphe","2011",98,0,"ro","Cabernet sauvignon / Merlot","Le second vin de Montrose : structuré, classique, vendu à prix doux.","Second vin du Château Montrose, grand cru de Saint-Estèphe. Style charpenté et sérieux, avec 15 ans d’âge. Très bon rapport qualité-prix pour goûter l’esprit d’un grand château.","Viande rouge, gibier, fromages","viande,fromage","À boire maintenant","Château Montrose","montrose","v","16–18 °C"],
+["bdxpt","Château Phélan Ségur 2015 — St-Estèphe","Saint-Estèphe","2015",135,0,"ro","Cabernet sauvignon / Merlot","Le premier vin du château : un St-Estèphe de très haut niveau, 2015.","Un des meilleurs domaines de Saint-Estèphe, souvent comparé aux crus classés. 2015 : fruit mûr, charpente, élégance.","Viande rouge, gibier, fromages","viande,fete","À boire maintenant jusqu’à 2035","Château Phélan Ségur","","v,p","16–18 °C"],
+["bdxpt","C de Calon Ségur 2019 — St-Estèphe","Saint-Estèphe","2019",52,0,"ro","Cabernet sauvignon / Merlot","Le 2ᵉ vin du grand cru Calon-Ségur : léger et accessible, 52 €.","Vin issu de Calon-Ségur (le château au cœur sur l’étiquette), style léger. Dans tes notes : « 2ᵉ vin du grand cru » sur la carte annotée, « 3ᵉ vin » dans le cahier : à confirmer avec le chef. ","Viande, charcuterie, fromages doux","viande,fromage","À boire maintenant","Château Calon-Ségur","","d","16–18 °C"],
+["bdxpt","Le Petit Vauthier 2015 — St-Émilion Grand Cru","Saint-Émilion","2015",75,0,"ro","Merlot dominant","Rond, fruité, facile : un St-Émilion sans prise de tête.","Saint-Émilion Grand Cru 2015, millésime plein et généreux. Fruits rouges mûrs, tanins souples : idéal pour les clients qui veulent un Bordeaux rond.","Bœuf, volaille, fromage","viande,volaille","À boire maintenant","Producteur à confirmer","","m,v","16–17 °C"],
+["bdxpt","Clos de l’Oratoire 2014 — St-Émilion Grand Cru","Saint-Émilion","2014",91,0,"ro","Merlot / Cabernet franc","Un classique Bordeaux plus frais (2014) : bien droit, élégant.","2014 : millésime frais et classique, moins massif que 2015. Bon vin pour accompagner un plat plutôt qu’un vin « de dégustation ».","Viande, fromages","viande,fromage","À boire maintenant","Producteur à confirmer","","v","16–18 °C"],
+["bdxpt","Château Grand Mayne 2018 — St-Émilion Grand Cru","Saint-Émilion","2018",144,0,"ro","Merlot / Cabernet franc","Un 2018 puissant, mûr et plein : pour les amateurs de vins généreux.","Grand Mayne, famille Nony, domaine réputé de Saint-Émilion. 2018 : année chaude, vin ample, fruits noirs, tanins mûrs.","Viande rouge, gibier","viande,gibier","À boire maintenant jusqu’à 2035","Château Grand Mayne","","p","16–18 °C"],
+["bdxpt","Château Chasse-Spleen 2017 — Moulis","Moulis-en-Médoc","2017",64,0,"ro","Cabernet sauvignon / Merlot","Moulis classique : bon rapport qualité-prix, déjà souple.","Chasse-Spleen est une référence de Moulis, l’un des meilleurs rapports qualité-prix du Médoc. 2017 : année plus légère, donc plus souple et prête.","Viande, fromages, charcuterie","viande,fromage","À boire maintenant","Château Chasse-Spleen","","v","16 °C"],
+["bdxpt","Baron de Brane 2018 — Margaux","Margaux","2018",68,0,"ro","Cabernet sauvignon / Merlot","Le 2ᵉ vin de Brane-Cantenac : plus de profondeur et de structure. Margaux à 68 €.","Second vin du Château Brane-Cantenac (grand cru classé de Margaux). Plus de profondeur et de structure que le 3ᵉ vin. Parfumé, élégant. Le prix d’entrée pour du vrai Margaux.","Viande, volaille, fromage","viande,volaille,fromage","À boire maintenant","Château Brane-Cantenac","","m,v","16 °C"],
+["bdxpt","Château Gloria 2018 — St-Julien","Saint-Julien","2018",83,0,"ro","Cabernet sauvignon / Merlot","Un St-Julien rond et élégant, prix doux pour l’appellation.","Gloria est un cru célèbre de Saint-Julien, créé par Henri Martin, souvent plus abordable que ses voisins classés.","Viande, gibier, fromages","viande,fromage","À boire maintenant","Château Gloria","","v","16–18 °C"],
+["bdxpt","Château de Sales 2020 — Pomerol","Pomerol","2020",88,0,"ro","Merlot dominant","Pomerol rond, fruité, onctueux : le vin du dîner tranquille.","Le plus grand domaine de Pomerol, avec un style charmeur, onctueux. 2020 : très belle année.","Volaille, bœuf, fromages doux","viande,volaille,fromage","À boire maintenant","Château de Sales","","d","16–17 °C"],
+["bdxpt","Château Taillefer 2019 — Pomerol","Pomerol","2019",75,0,"ro","Merlot dominant","Un Pomerol velouté de 2019 : confortable et gourmand.","Pomerol 2019 : bon millésime, fruit mûr, rondeur.","Volaille, viande, fromage doux","viande,volaille","À boire maintenant","Château Taillefer","","d","16–17 °C"],
+["bdxpt","Château Lynch-Moussas 2019 — Pauillac","Pauillac","2019",124,0,"ro","Cabernet sauvignon / Merlot","Un Pauillac 5ème cru à 124 €, bon millésime, solide.","5ème cru classé de Pauillac, au caractère plus classique et ferme que Lynch-Bages. 2019 : très bonne année. À carafer 30 minutes.","Viande rouge, gibier, fromages","viande,gibier,fromage","À carafer ; 2040","Château Lynch-Moussas","","p","16–18 °C"],
+["bdxpt","Château Labégorce 2019 — Margaux","Margaux","2019",0,39,"ro","Cabernet sauvignon / Merlot","En 37,5 cl à 39 € : le Margaux parfait pour un déjeuner à deux.","Seulement en demi-bouteille (37,5 cl) : idéal pour un client seul ou à deux qui veut un bon vin sans la bouteille entière.","Viande, fromage","viande,fromage","À boire maintenant","Château Labégorce","","m,v","16 °C"],
+["bdxpt","Le C des Carmes Haut-Brion 2022 — Pessac-Léognan","Pessac-Léognan","2022",0,45,"ro","Cabernet franc / Merlot / Cabernet sauvignon","Demi-bouteille (45 €) d’un très bon second vin de grand domaine.","Second vin des Carmes Haut-Brion, domaine urbain de Bordeaux au style moderne et frais. Ici en 37,5 cl : parfait pour goûter sans payer le prix d’une grande bouteille.","Viande, volaille, fromage","viande,volaille","À boire maintenant ou garder 5–7 ans","Château Les Carmes Haut-Brion","","m,d","16–17 °C"],
+// ---- BOURGOGNE rouge 75cl + blanc
+["bgn","Chablis 1er Cru Fourchaume — Dom. Christophe & Fils 2021","Chablis 1er cru","2021",55,0,"bl","Chardonnay","Chablis tendu et minéral : l’évidence avec poissons, fruits de mer.","Fourchaume est l’un des meilleurs premiers crus de Chablis : sol calcaire kimméridgien (fossiles d’huîtres !), vin tendu, minéral, citron. 2021 = année fraîche, très vive. Beaucoup de clients connaissent le nom Chablis.","Poisson, huîtres, fromage de chèvre, poulet","poisson,volaille,apero","À boire maintenant jusqu’à 2030","Domaine Christophe & Fils","","m,d","10–12 °C"],
+["bgn","Nuits-Saint-Georges 1er Cru « en la Perrière » — Dom. Noblot 2022","Nuits-Saint-Georges (blanc)","2022",105,0,"bl","Chardonnay","Un blanc rare : Nuits est surtout rouge ! Plein, beurré, minéral.","Peu de gens savent qu’on fait du blanc à Nuits-Saint-Georges. 1er cru « en la Perrière » : Chardonnay riche, grillé léger, minéral. Une vraie surprise pour un client qui connaît déjà Meursault ou Puligny.","Volaille crémée, poisson noble, fromages affinés","poisson,volaille,fromage,fete","À boire maintenant jusqu’à 2032","Domaine Noblot","","d,p","10–12 °C"],
+["bgn","Santenay 1er Cru Beauregard — Dom. Roux 2022","Santenay 1er cru (blanc)","2022",88,0,"bl","Chardonnay","Chardonnay de Côte de Beaune : rond, beurré, noisette.","Santenay, au sud de la Côte de Beaune, blanc moins connu mais très bon rapport qualité-prix pour du 1er cru. Rond, noisette, léger boisé.","Poisson, volaille, fromages","poisson,volaille,fromage","À boire maintenant","Domaine Roux","","d,v","10–12 °C"],
+["bgn","Menetou-Salon — Dom. Assadet 2023","Menetou-Salon (Loire)","2023",32,0,"bl","Sauvignon blanc","Sauvignon frais et pas cher : l’entrée de gamme sûre, très facile.","Plus un vin de la Loire qu’une Bourgogne, cousin de Sancerre à meilleur prix. Notes d’agrumes, pierre à fusil. Le meilleur prix de la carte en blanc sec léger.","Poisson, chèvre, apéritif","apero,poisson,fromage","À boire maintenant","Domaine Assadet","","m,v","8–10 °C"],
+["bgn","Saint-Véran « en Crèches » — Dom. Paquet 2022","Saint-Véran","2022",63,0,"bl","Chardonnay","Mâconnais plein et fruité : rond sans lourdeur, pour tous.","Saint-Véran, Mâconnais : Chardonnay solaire, fruit jaune, belle rondeur. Domaine Paquet est un bon producteur du secteur.","Poisson, volaille, fromage","poisson,volaille,fromage","À boire maintenant","Domaine Paquet","","m,v","10–12 °C"],
+["bgn","Bourgogne Aligoté — Dom. Demougeot 2024","Bourgogne Aligoté","2024",39,0,"bl","Aligoté","Aligoté vif et frais : l’apéro ou le fromage, sans se ruiner.","L’Aligoté est le « petit frère » du Chardonnay : plus vif, très digeste, parfait avec le fromage. Existe aussi au verre à 9 €.","Apéritif, fromage, charcuterie","apero,fromage,raclette","À boire maintenant","Domaine Demougeot","","m,v","8–10 °C"],
+["bgn","Aloxe-Corton 1er Cru — Dom. Latour 2016","Aloxe-Corton 1er cru","2016",105,0,"ro","Pinot noir","Pinot noir puissant et élégant : cerise, épices, belle maturité.","Aloxe-Corton, la porte de la Côte de Beaune, souvent plus corsé que les autres Pinots de Beaune. 2016 : millésime élégant et frais. Domaine Louis Latour est établi à Aloxe-Corton.","Volaille, veau, fromages, gibier à plume","viande,volaille,fromage","À boire maintenant","Louis Latour","latour","p","15–17 °C"],
+["bgn","Hautes-Côtes de Beaune « Albus » 2023","Hautes-Côtes de Beaune","2023",33,0,"ro","Pinot noir","Pinot noir léger à 33 € : la porte d’entrée de la Bourgogne.","Hautes-Côtes de Beaune : coteaux plus frais, Pinot noir léger et fruité. Parfait pour qui veut une Bourgogne rouge sans exploser le budget.","Volaille, charcuterie, fromage doux","volaille,charcuterie,raclette","À boire maintenant","Producteur à confirmer","","m,v","14–16 °C"],
+["bgn","Pommard — Dom. Demougeot 2022","Pommard","2022",95,0,"ro","Pinot noir","Pommard : puissant, charpenté, pour qui aime les vins pleins.","Pommard = Pinot noir plus tannique et ferme, avec fruit noir et épices. 2022 : année chaude, belle matière. Pour le client qui aime la viande rouge.","Bœuf bourguignon, canard, gibier","viande,gibier","À boire maintenant jusqu’à 2035","Domaine Demougeot","","p","15–17 °C"],
+["bgn","Auxey-Duresses 1er Cru « Le Val » 2020","Auxey-Duresses 1er cru","2020",82,0,"ro","Pinot noir","Un 1er cru discret à prix modéré : fruit rouge, élégance.","Auxey-Duresses, derrière Meursault, est un secteur méconnu : bons 1ers crus à des prix plus doux qu’à Volnay ou Pommard. 2020 est généreux.","Volaille, veau, fromages","volaille,viande,fromage","À boire maintenant","Producteur à confirmer","","v,d","15–16 °C"],
+["bgn","Savigny-lès-Beaune 1er Cru 2017","Savigny-lès-Beaune 1er cru","2017",90,0,"ro","Pinot noir","Rouge fruité et frais : cerise, épices, belle longueur.","Savigny, à côté de Beaune, donne des rouges frais et élégants. 2017 est un millésime fruité, équilibré. (Prix à confirmer : Savigny / Volnay peuvent être inversés sur la photo.)","Volaille, veau, fromages doux","volaille,viande,fromage","À boire maintenant","Producteur à confirmer","","d","15–16 °C"],
+["bgn","Volnay 1er Cru « En Chevret » 2018","Volnay 1er cru","2018",148,0,"ro","Pinot noir","Volnay = soie : le plus élégant de la Côte de Beaune. 2018 mûr.","Volnay est connu pour la finesse et le côté soyeux de ses Pinots noirs. « En Chevret » est un climat réputé. 2018 : année chaude, fruit mûr. (Prix à confirmer sur la carte.)","Volaille, veau, fromages, gibier à plume","viande,volaille,fete","À boire maintenant jusqu’à 2035","Producteur à confirmer","","p","15–16 °C"],
+["bgn","Saint-Aubin 1er Cru « Les Frionnes » 2024","Saint-Aubin 1er cru","2024",59,0,"ro","Pinot noir","Pinot noir 1er cru jeune et fruité à 59 € : bon plan.","Saint-Aubin est un village discret entre Puligny et Chassagne ; 1er cru à prix doux. 2024 = encore très jeune, fruit croquant.","Volaille, charcuterie, fromages","volaille,charcuterie","À boire maintenant ou 5 ans","Producteur à confirmer","","m,v","14–16 °C"],
+["bgn","Chorey-lès-Beaune « Les Beaumonts » 2023","Chorey-lès-Beaune","2023",52,0,"ro","Pinot noir","Un Pinot fruité à prix doux : cerise, souple.","Chorey, au pied d’Aloxe-Corton, donne des rouges souples et fruités : bon moyen d’avoir de la vraie Côte de Beaune sans passer à 90 €.","Volaille, veau, fromages doux","volaille,viande","À boire maintenant","Producteur à confirmer","","m,v","14–16 °C"],
+["bgn","Corton Grand Cru « Les Chaumes » 2018","Corton Grand Cru","2018",118,0,"ro","Pinot noir","Un Grand Cru à 118 € : puissant, charpenté, de garde.","Le seul Grand Cru rouge de la Côte de Beaune : Pinot noir ample, tannique, un peu austère jeune. 2018 = ouvert et riche. Prix à 118 € : l’un des Grands Crus les plus abordables de la carte.","Viande rouge, gibier, fromages affinés","viande,gibier,fete","Jusqu’à 2040, carafer","Producteur à confirmer","","p,v","15–17 °C"],
+["bgn","Juliénas « Les Mouilles » — Dom. Pardon & Fils 2023","Juliénas (Beaujolais)","2023",31,0,"ro","Gamay","Beaujolais cru à 31 € : fruit rouge, frais, facile.","Juliénas est l’un des 10 crus du Beaujolais : Gamay fruité, un peu poivré. Le moins cher des rouges de la carte avec une vraie identité.","Charcuterie, volaille, raclette, fromages","charcuterie,raclette,volaille","À boire maintenant","Domaine Pardon & Fils","","m,v","13–15 °C"],
+["bgn","Chiroubles — Dom. Azzara « Le Rêve » 2024","Chiroubles (Beaujolais)","2024",42,0,"ro","Gamay","Gamay léger, floral et frais : plaisir pur à 42 €.","Chiroubles est le cru le plus léger et floral du Beaujolais, d’altitude : très frais. Bon pour accompagner charcuteries et raclette.","Charcuterie, raclette, volaille","charcuterie,raclette,volaille","À boire maintenant","Domaine Azzara","","m,v","13–15 °C"],
+["bgn","Clos de Vougeot Grand Cru — Maison Latour 2017","Clos de Vougeot Grand Cru","2017",650,0,"ro","Pinot noir","Un Grand Cru mythique de Bourgogne : puissant, profond, légendaire.","Le Clos de Vougeot, entouré d’un mur cistercien depuis le Moyen Âge, est l’un des vignobles les plus célèbres de Bourgogne. Le vin est puissant, tannique, épicé. 2017 : millésime frais, élégant, à carafer.","Gibier, bœuf, fromages affinés","viande,gibier,fete","Jusqu’à 2040","Louis Latour","latour","p","15–17 °C"],
+["bgn","Corton Clos du Roi Grand Cru — Maison Jadot 2018","Corton Grand Cru","2018",320,0,"ro","Pinot noir","Un Grand Cru signé Jadot : puissance et élégance, à carafer.","Corton « Clos du Roi » est une des meilleures parcelles de la colline de Corton. Maison Louis Jadot est l’une des plus respectées de Beaune. 2018 : ample, mûr. À carafer.","Gibier, bœuf, fromages","viande,gibier,fete","Jusqu’à 2040","Louis Jadot","jadot","p","15–17 °C"],
+// ---- RHÔNE
+["rhone","Condrieu « Les Cassines » 2019 BIO","Condrieu","2019",69,0,"bl","Viognier","Le Viognier mythique : abricot, fleurs, ample. Pour les amateurs de blanc riche.","Condrieu = Viognier sur coteaux de granit en terrasses, arôme d’abricot, fleur de tilleul, finale épicée. Rond et riche : celui des clients qui aiment les blancs expressifs. Bio.","Poisson à la crème, volaille, fromages à pâte molle, cuisine épicée","poisson,volaille,fromage","À boire maintenant jusqu’à 2028","Paul Jaboulet Aîné","jaboulet","d,b,p","10–12 °C"],
+["rhone","Crozes-Hermitage « Les Jalets » 2024 — Dom. Jaboulet","Crozes-Hermitage","2024",36,0,"ro","Syrah","Syrah fruitée, poivrée, simple : le rouge du midi, 36 € seulement.","Crozes-Hermitage est le plus étendu des vins du nord du Rhône ; Syrah fruitée, poivrée, souple. « Les Jalets » est la cuvée emblématique de Jaboulet, très régulière. Existe au verre à 9 €.","Charcuteries, viande grillée, raclette, fromages","raclette,charcuterie,viande","À boire maintenant","Paul Jaboulet Aîné","jaboulet","m,v","15–16 °C"],
+["rhone","Châteauneuf-du-Pape « Les Cèdres » 2022","Châteauneuf-du-Pape","2022",79,0,"ro","Grenache / Syrah / Mourvèdre","Châteauneuf : plein, chaleureux, fruits noirs. Un nom que tout le monde connaît.","Châteauneuf-du-Pape : Grenache chaud, épices, garrigue. Facile à vendre car le nom est connu. 2022 : année chaude, généreux.","Viande rouge, gibier, plats épicés, fromages","viande,gibier,fromage","À boire maintenant jusqu’à 2035","Paul Jaboulet Aîné","jaboulet","m,d","16–18 °C"],
+["rhone","Gigondas « Pierre Aiguille » 2019","Gigondas","2019",52,0,"ro","Grenache / Syrah","Le « petit Châteauneuf » à 52 € : plein, épicé, bon rapport qualité-prix.","Gigondas donne des vins puissants et épicés comparables au Châteauneuf, pour moins cher. 2019 : bonne maturité, fruits rouges cuits et garrigue.","Viande rouge, civet, fromages","viande,gibier,raclette","À boire maintenant jusqu’à 2032","Paul Jaboulet Aîné","jaboulet","v,m","16–18 °C"],
+["rhone","Saint-Joseph « Le Grand Pompée » 2024  ✓","Saint-Joseph","2024",45,0,"ro","Syrah","Syrah élégante et fraîche : poivre, violette. Le Rhône du nord à 45 €.","Saint-Joseph, sur la rive droite du Rhône, donne des Syrah plus fines et fraîches que Crozes. Poivre, framboise, violette. Il y a un « ✓ » à la main sur la carte : visiblement un vin recommandé de la maison.","Charcuterie, viande, fromage de caractère","raclette,charcuterie,viande","À boire maintenant jusqu’à 2032","Paul Jaboulet Aîné","jaboulet","m,v","15–16 °C"],
+["rhone","Cornas « Les Grandes Terrasses » 2020","Cornas","2020",68,0,"ro","Syrah","Cornas : le plus puissant des Syrah du Rhône, profond et épicé.","Cornas est l’appellation la plus corsée du nord du Rhône : fruit noir, olive noire, poivre, tanins puissants. 2020 : à carafer.","Gibier, bœuf, fromages affinés","viande,gibier","À boire jusqu’à 2038 ; carafer","Paul Jaboulet Aîné","jaboulet","d,p","16–18 °C"],
+["rhone","Côte-Rôtie « Préludes » 2023 — Dom. Lafoy","Côte-Rôtie","2023",96,0,"ro","Syrah","Côte-Rôtie : le plus élégant du Rhône, violette, poivre, soie.","Côte-Rôtie = « côte grillée », vignes en pente très raide au soleil. Syrah parfumée : violette, fruits noirs, bacon fumé. 2023 : très jeune, à carafer.","Gibier, viande rouge, fromages","viande,gibier,fete","À carafer ; 10 ans et plus","Domaine Lafoy (à confirmer)","","p,d","16–17 °C"],
+// ---- LANGUEDOC
+["lang","Pic Saint-Loup « Simon » — Clos Marie 2020","Pic Saint-Loup","2020",85,0,"ro","Grenache / Syrah / Mourvèdre","Un Languedoc « nature » et profond : fruits noirs, garrigue.","Clos Marie, dans l’arrière-pays de Montpellier, est un domaine réputé pour ses vins profonds et précis (Christophe Peyrus). Pic Saint-Loup = climat frais, vins frais. Excellent choix pour un client qui cherche « autre chose que Bordeaux ».","Viande grillée, gibier, plats épicés","viande,gibier,fromage","À boire jusqu’à 2032","Clos Marie","","d,p","16 °C"],
+["lang","Terrasses du Larzac — Dom. les Agrunelles « Haut de Perry » 2022","Terrasses du Larzac","2022",39,0,"ro","Grenache / Syrah / Carignan","Rouge du Sud à 39 € : fruité, épicé, chaleureux.","Terrasses du Larzac est une appellation fraîche, d’altitude, qui donne des rouges équilibrés. Bon prix d’entrée pour ceux qui aiment le Rhône sud.","Viande grillée, raclette, charcuterie","raclette,viande,charcuterie","À boire maintenant","Domaine les Agrunelles","","m,v","16 °C"],
+// ---- ITALIE
+["ital","Barolo — Casina Bric Seralunga 2017","Barolo (Piémont)","2017",67,0,"ro","Nebbiolo","Le roi des vins italiens à 67 € : cerise, rose, tanins fermes.","Barolo = Nebbiolo du Piémont. Tanins fermes, acidité vive, parfums de rose et goudron. Un grand nom italien à un prix correct.","Viande rouge, gibier, fromages affinés, truffe","viande,gibier,fromage","À boire maintenant ; carafer","Casina Bric","","d,p","16–18 °C"],
+["ital","Bardolino Classico « Vigne Alte » 2024","Bardolino (Vénétie)","2024",59,0,"ro","Corvina / Rondinella","Rouge italien frais et léger : cerise, épices douces.","Bardolino, près du lac de Garde : rouge léger, frais, facile. À servir légèrement frais.","Charcuterie, pizza, pâtes","charcuterie,apero","À boire maintenant","Producteur à confirmer","","m","14 °C"],
+["ital","Brunello di Montalcino 2018","Brunello di Montalcino (Toscane)","2018",109,0,"ro","Sangiovese","Brunello : cerise noire, cuir, épices. Grand classique toscan.","100 % Sangiovese, élevé de longs mois en fût. Puissant, profond, avec une belle acidité. 2018 : sortie récente, à carafer.","Viande rouge, gibier, fromages","viande,gibier,fete","À boire maintenant ; garde 15 ans","Producteur à confirmer","","p,d","16–18 °C"],
+["ital","Barbaresco — Morra Gabriele 2020","Barbaresco (Piémont)","2020",92,0,"ro","Nebbiolo","Barbaresco : le cousin élégant du Barolo, rose et cerise, plus fin.","Le Barbaresco est souvent plus fin et accessible que le Barolo. 2020 : très belle année, jeune. À carafer.","Veau, volaille, gibier, fromages","viande,volaille,fromage","À boire maintenant ; carafer","Morra Gabriele","","d,p","16 °C"],
+// ---- PROVENCE & CORSE
+["prov","Grain de Glace — Rosé","Provence","NV",33,0,"rs","Grenache / Cinsault (à confirmer)","Rosé de Provence pâle et frais : le préféré de la terrasse, même en hiver.","Rosé de Provence, pâle, sec et frais. Existe au verre à 9 €. Léger, passe-partout.","Apéritif, salades, poisson, cuisine du soleil","apero,poisson","À boire maintenant","Producteur à confirmer","","m,v","8–10 °C"],
+["prov","M de Minuty — Rosé","Côtes de Provence","NV",44,0,"rs","Grenache / Cinsault / Syrah","Le rosé de Provence star : fin, élégant, bien connu.","Le M de Minuty est un rosé de référence, élégant, aux notes de pêche blanche et agrumes. Existe aussi en magnum (150 cl) à 85 €.","Apéritif, poisson, cuisine méditerranéenne","apero,poisson","À boire maintenant","Château Minuty","minuty","m","8–10 °C"],
+["prov","E Croce — Blanc, Dom. Y. Leccia 2022","Patrimonio (Corse)","2022",57,0,"bl","Vermentino","Vermentino corse : iodé, floral, ample. Le blanc de bord de mer.","Patrimonio, au nord de la Corse. Vermentino : citron, fleurs, légère amertume saline. Bio. À proposer pour qui veut un blanc différent.","Poisson, fruits de mer, fromages de chèvre","poisson,fromage","À boire maintenant","Domaine Yves Leccia","","d,b","10–12 °C"],
+["prov","Y L — Rouge, Dom. Y. Leccia 2023","Patrimonio (Corse)","2023",38,0,"ro","Niellucciu","Rouge corse fruité, poivré et frais, à 38 €.","Le Niellucciu, cépage de Patrimonio, est proche du Sangiovese italien : cerise, épices, fraîcheur. Bon rouge pour qui veut changer de la Savoie.","Charcuterie, viande, cuisine méditerranéenne","charcuterie,viande,raclette","À boire maintenant","Domaine Yves Leccia","","m,v,d","15–16 °C"],
+// ---- AU VERRE
+["verre","Blanc de Bistr0’Quet (Blanc, Savoie)","Savoie","NV",7,0,"bl","Savoie","Verre blanc de Savoie à 7 € : le plus simple.","Verre de 12,5 cl : le moins cher. Idéal pour qui veut commencer.","Fondue, apéro","fondue,apero,fromage","—","Maison","","m,v","8–10 °C"],
+["verre","Bourgogne Aligoté — Dom. Demougeot","Bourgogne","NV",9,0,"bl","Aligoté","Aligoté vif à 9 € le verre.","Vif et sec, bien pour le fromage.","Fromage, apéro, poisson","fromage,apero","—","Domaine Demougeot","","m","8–10 °C"],
+["verre","Rosé de Provence — Grain de Glace","Provence","NV",9,0,"rs","Rosé","Rosé frais au verre à 9 €.","Frais, léger.","Apéro, salade","apero","—","Maison","","m","8–10 °C"],
+["verre","Mondeuse Rouge « 1952 » — Dom. Trosset (Savoie)","Savoie","NV",11,0,"ro","Mondeuse","Mondeuse au verre à 11 € : le rouge savoyard pour accompagner un plat de fromage.","Mondeuse poivrée, fruits noirs. C’est le verre « local » le plus vendeur.","Raclette, charcuteries","raclette,charcuterie","—","Domaine Trosset","","m,s","14–16 °C"],
+["verre","Rouge de Crozes-Hermitage 2024 BIO « Les Jalets »","Crozes-Hermitage","2024",9,0,"ro","Syrah","Syrah bio au verre à 9 €.","Poivre, fruits noirs, souple.","Charcuteries, viande","charcuterie,viande","—","Paul Jaboulet Aîné","jaboulet","m,b","15–16 °C"],
+["verre","Rouge B de Maucaillou 2017 — Moulis (Bordeaux)","Moulis","2017",9,0,"ro","Cabernet / Merlot","Bordeaux au verre à 9 € : classique, souple.","Second vin du Château Maucaillou, de Moulis-en-Médoc.","Viande rouge, fromage","viande","—","Château Maucaillou","","m","16 °C"],
+// ---- MAGNUMS
+["magnum","Aloxe-Corton 1er Cru « Les Petites Lolières » 2017 — magnum","Aloxe-Corton 1er cru","2017",195,0,"ro","Pinot noir","Magnum de Bourgogne à 195 € : pour 6–8 personnes.","Le magnum (150 cl) vieillit plus lentement : le vin reste plus frais. Pinot noir fruité, épicé. Effet « waouh » à table.","Volaille, gibier, fromages","viande,volaille,fete","À boire maintenant","Producteur à confirmer","","p","15–17 °C"],
+["magnum","Chambolle-Musigny « Les Maladières » 2018 — magnum","Chambolle-Musigny","2018",330,0,"ro","Pinot noir","Chambolle = la finesse : le magnum de fête.","Chambolle-Musigny est connu pour sa finesse, ses fleurs et sa soie. 2018 : mûr et accessible.","Volaille, gibier, fromages","viande,volaille,fete","À boire maintenant","Producteur à confirmer","","p","15–16 °C"],
+["magnum","M de Minuty — magnum","Côtes de Provence","NV",85,0,"rs","Rosé","Magnum de rosé à 85 € : l’apéro de groupe.","Pratique pour une tablée de 6 à 10.","Apéro","apero","À boire maintenant","Château Minuty","minuty","m","8–10 °C"],
+["magnum","Apremont Clos St André — magnum","Apremont","NV",65,0,"bl","Jacquère","Magnum d’Apremont à 65 € : parfait pour une grande fondue.","Le plus économique des magnums de la carte : 6 à 8 personnes sur une fondue.","Fondue, raclette, tartiflette","fondue,raclette,tartiflette","À boire maintenant","Clos St André","","m,v,s","8–10 °C"],
+["magnum","Pauillac « Pastourelle de Clerc Milon » 2012 — magnum","Pauillac","2012",228,0,"ro","Cabernet sauvignon","Second vin de Clerc Milon (Rothschild), 2012.","Un grand Pauillac en magnum : fruit noir, cèdre.","Viande, fromages","viande,fete","À boire maintenant","Château Clerc Milon","","p","16–18 °C"],
+["magnum","Pauillac « Echo de Lynch-Bages » 2022 — magnum","Pauillac","2022",242,0,"ro","Cabernet sauvignon","Echo de Lynch-Bages 2022 : jeune, fruité, de garde.","Second vin du Château Lynch-Bages, millésime 2022, chaud et concentré. À carafer.","Viande rouge, gibier","viande,fete","À carafer ; garde 10+ ans","Château Lynch-Bages","lynch","p","16–18 °C"],
+["magnum","Margaux « Blason d’Issan » 2015 — magnum","Margaux","2015",180,0,"ro","Cabernet / Merlot","Second vin d’Issan, 2015, en magnum à 180 €.","Margaux parfumé et élégant, millésime mûr.","Viande, volaille, fromages","viande,fete","À boire maintenant","Château d’Issan","","p,v","16–18 °C"],
+["magnum","St-Estèphe « Pagodes de Cos » 2017 — magnum","Saint-Estèphe","2017",275,0,"ro","Cabernet / Merlot","Second vin de Cos d’Estournel, magnum de prestige.","Cos d’Estournel est reconnaissable à son architecture à pagodes. 2017 plus léger : prêt.","Viande, gibier","viande,fete","À boire maintenant","Château Cos d’Estournel","","p","16–18 °C"],
+["magnum","St-Estèphe — Château les Ormes de Pez 2018 — magnum","Saint-Estèphe","2018",180,0,"ro","Cabernet / Merlot","Ormes de Pez 2018 en magnum à 180 € : classique, généreux.","Domaine de la famille Cazes (Lynch-Bages). 2018 chaud, plein.","Viande, fromages","viande","À boire maintenant","Château Les Ormes de Pez","","p,v","16–18 °C"],
+["magnum","St-Julien « Les Fiefs de Lagrange » 2014 — magnum","Saint-Julien","2014",125,0,"ro","Cabernet / Merlot","Second vin de Lagrange, 2014 : le magnum Bordeaux le moins cher.","Le magnum de Bordeaux le plus abordable : 125 €. 2014 : frais, classique.","Viande, fromages","viande","À boire maintenant","Château Lagrange","","m,v","16–18 °C"],
+["magnum","St-Joseph « La Croix des Vignes » 2015 BIO — magnum","Saint-Joseph","2015",235,0,"ro","Syrah","Syrah bio de 2015 en magnum : poivrée, mûre.","Rhône du nord, bio. Fruité, poivré, belle maturité.","Charcuterie, viande, fromages","viande,raclette,fete","À boire maintenant","Producteur à confirmer","","p,b","15–16 °C"],
+["magnum","Hermitage « La Maison Bleue » 2022 BIO — magnum","Hermitage","2022",345,0,"ro","Syrah","L’Hermitage en magnum à 345 € : légendaire, à carafer.","Hermitage = la plus noble Syrah du Rhône, colline sur granit. La Maison Bleue est une cuvée emblématique. 2022 : jeune, à carafer.","Gibier, bœuf, fromages","viande,gibier,fete","Jusqu’à 2045 ; carafer","Producteur à confirmer","","p,b","16–18 °C"],
+["magnum","Lanson Black Reserve Extra Brut — magnum","Champagne","NV",220,0,"ef","Assemblage","Magnum de champagne à 220 € : pour 10 personnes.","Le champagne vieillit mieux en magnum : plus frais, plus fin. Fait toujours son effet à table.","Apéritif de groupe, anniversaire","apero,fete","À boire maintenant","Champagne Lanson","lanson","p","6–8 °C"]
+];
+// attribue les ids
+const WINES=W.map((r,i)=>({id:i,c:r[0],n:r[1],ap:r[2],y:r[3],p:r[4],p37:r[5],col:r[6],g:r[7],qk:r[8],lg:r[9],pair:r[10],tg:(r[11]||"").split(","),keep:r[12],prod:r[13],site:r[14],fl:(r[15]||"").split(","),temp:r[16]}));
+
+/* notes du chef (cahier de formation) : [début du nom, note] */
+const NOTES=[
+ ["C de Calon Ségur","Légèreté. « 2ᵉ vin du grand cru » (carte annotée) ; le cahier disait « 3ᵉ vin » : à confirmer."],
+ ["Baron de Brane","2ᵉ vin (Brane-Cantenac) : profondeur, structure."],
+ ["Château Phélan Ségur","Premier vin du château."],
+ ["Bourgogne Aligoté","Entrée de gamme : léger, acide. Avec le poisson grillé."],
+ ["Chablis","Milieu de gamme : léger, acide."],
+ ["Saint-Véran","Rond, gras. Avec l’escalope à la crème."],
+ ["Savigny","Fruité, léger."],
+ ["Pommard","Charpenté, profond, structuré."],
+ ["Condrieu","Rond, ample."],
+ ["Saint-Joseph","Poivré, tannin, violette."],
+ ["Gigondas","Ensoleillé. Avec entrecôte / faux-filet."],
+ ["Roussette","Avec raclette / fondue ; avec l’escalope à la crème."],
+ ["Apremont","Vif, cuve inox, acide. Cépage : Jacquère. Avec raclette / fondue ; avec le poisson grillé."],
+ ["Chignin-Bergeron","Le cépage : Roussanne."],
+ ["Mondeuse d’Arbin","Léger, épicé."],
+ ["La Noire","Poivré, tannique, richesse (bio)."],
+ ["Pic Saint-Loup","« À la mode » (écrit sur la carte)."],
+ ["Brunello","Annoté « Denis » sur la carte."],
+ ["Barolo","Mention notée : DOC (en réalité le Barolo est DOCG)."]];
+/* « prix moyen » = les prix entourés par le chef sur la carte */
+const MOY=["Château Phélan Ségur","C de Calon Ségur","Clos de l’Oratoire","Baron de Brane","Apremont — Clos","Chignin-Bergeron","Roussette —","Gigondas","Saint-Joseph","Cornas"];
+function isMoy(w){return w.c!=="magnum"&&w.c!=="verre"&&MOY.some(p=>w.n.startsWith(p))}
+/* mentions (AOP / DOC) notées à la main sur la carte */
+const LAB=[["Château Palmer","AOP"],["Château Pape Clément","AOP"],["Le Petit Cheval","AOP"],["Le Petit Vauthier","AOP"],["Clos de l’Oratoire","AOP"],["Château Grand Mayne","AOP"],
+ ["Roussette —","AOP"],["Drappier","AOP"],["Lanson","AOP"],["E Croce","AOP"],["Y L —","AOP"],["Barolo","DOC"],["Bardolino","DOC"],["M de Minuty","AOP ?"],["Grain de Glace","AOP ?"]];
+function labOf(w){if(w.c==="magnum"||w.c==="verre")return"";const l=LAB.find(x=>w.n.startsWith(x[0]));return l?l[1]:""}
+function noteOf(w){const n=NOTES.find(x=>w.n.startsWith(x[0])||(x[0]==="Bourgogne Aligoté"&&w.n.indexOf("Aligoté")>-1));return n?n[1]:""}
+
+/* ============ ÉTAT ============ */
+let ST={mode:"midi",tab:"carte",cat:"tous",col:"tous",q:"",sort:"region",fav:false,moy:false,open:{}};
+let FAV={};
+try{FAV=JSON.parse(localStorage.getItem("cave.fav")||"{}")}catch(e){}
+try{const m=localStorage.getItem("cave.mode");if(m)ST.mode=m}catch(e){}
+function saveFav(){try{localStorage.setItem("cave.fav",JSON.stringify(FAV))}catch(e){}}
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const eur=v=>v?v.toLocaleString("fr-FR")+" €":"—";
+function priceOf(w){return w.p||w.p37||0}
+function gsearch(q){return "https://www.google.com/search?q="+encodeURIComponent(q)}
+
+/* ============ CARTE ============ */
+function wineCard(w){
+  const open=ST.open[w.id];
+  const price=w.p?`<div class="price">${eur(w.p)}<small>${w.c==="verre"?"12,5 cl":w.c==="magnum"?"150 cl":"75 cl"}</small></div>`
+    :w.p37?`<div class="price">${eur(w.p37)}<small>37,5 cl</small></div>`:`<div class="price">prix ?<small>à relire</small></div>`;
+  const links=[];
+  if(w.site&&URLS[w.site])links.push(`<a href="${URLS[w.site]}" target="_blank" rel="noopener">🌐 Site du domaine</a>`);
+  links.push(`<a href="${gsearch(w.prod+" "+w.ap+" vignoble site officiel")}" target="_blank" rel="noopener">🔎 Trouver le producteur</a>`);
+  links.push(`<a href="${gsearch(w.n+" fiche dégustation accord")}" target="_blank" rel="noopener">📄 Fiche du vin</a>`);
+  const tags=[];
+  if(isMoy(w))tags.push('<span class="tag m">⭕ prix moyen (chef)</span>');
+  if(labOf(w))tags.push(`<span class="tag">🏷️ ${labOf(w)}</span>`);
+  if(w.fl.includes("m"))tags.push('<span class="tag m">⚡ vente rapide midi</span>');
+  if(w.fl.includes("v"))tags.push('<span class="tag">💶 bon rapport qualité-prix</span>');
+  if(w.fl.includes("p"))tags.push('<span class="tag">⭐ prestige</span>');
+  if(w.fl.includes("d"))tags.push('<span class="tag">✨ découverte soir</span>');
+  if(w.fl.includes("b"))tags.push('<span class="tag">🌿 bio</span>');
+  if(w.fl.includes("s"))tags.push('<span class="tag">⛰️ Savoie</span>');
+  return `<div class="card ${open?"open":""}" data-id="${w.id}">
+    <div class="row" data-tog="${w.id}">
+      <div style="min-width:0"><h3>${esc(w.n)}</h3>
+        <div class="sub">${esc(w.ap)} · ${COL[w.col]} · ${esc(w.g)}</div></div>
+      <div style="display:flex;gap:4px;align-items:flex-start">${price}<button class="star ${FAV[w.id]?"on":""}" data-fav="${w.id}" aria-label="Favori">★</button></div>
+    </div>
+    <div class="q" data-tog="${w.id}">${ST.mode==="midi"?"⚡ <b>10 secondes :</b> ":"🕯️ <b>En deux mots :</b> "}${esc(w.qk)}</div>
+    <div class="det">
+      ${ST.mode==="soir"?`<p><span class="k">L’histoire à raconter</span><br>${esc(w.lg)}</p>`:`<p><span class="k">Si le client veut en savoir plus</span><br>${esc(w.lg)}</p>`}
+      ${noteOf(w)?`<p><span class="k">📒 Note du chef</span><br>${esc(noteOf(w))}</p>`:""}
+      <p><span class="k">Accords</span><br>${esc(w.pair)}</p>
+      <p><span class="k">Service</span><br>${esc(w.temp)} · ${esc(w.keep)}</p>
+      <div class="tags">${tags.join("")}</div>
+      <div class="links">${links.join("")}</div>
+    </div>
+  </div>`;
+}
+function renderCarte(){
+  let list=WINES.slice();
+  if(ST.cat!=="tous")list=list.filter(w=>w.c===ST.cat);
+  if(ST.col!=="tous")list=list.filter(w=>w.col===ST.col);
+  if(ST.fav)list=list.filter(w=>FAV[w.id]);
+  if(ST.moy)list=list.filter(isMoy);
+  if(ST.q){const q=ST.q.toLowerCase();list=list.filter(w=>(w.n+" "+w.ap+" "+w.g+" "+w.pair+" "+w.prod).toLowerCase().includes(q))}
+  if(ST.sort==="prix")list.sort((a,b)=>priceOf(a)-priceOf(b));
+  else if(ST.sort==="prixd")list.sort((a,b)=>priceOf(b)-priceOf(a));
+  else if(ST.mode==="midi"&&ST.cat==="tous"&&!ST.q)list.sort((a,b)=>(b.fl.includes("m")-a.fl.includes("m"))||0);
+  const midiNote=ST.mode==="midi"?`<div class="hint">⚡ Mode midi : les vins « vente rapide » sont en premier. Une phrase de 10 secondes suffit.</div>`:`<div class="hint">🕯️ Mode soir : ouvre une fiche pour raconter le vin (histoire, accords, service).</div>`;
+  $("#main").innerHTML=`
+    <input id="q" placeholder="🔎 Chercher (nom, région, cépage, plat…)" value="${esc(ST.q)}">
+    <div class="chips" id="cats"><button class="chip ${ST.cat==="tous"?"on":""}" data-c="tous">Tous (${WINES.length})</button>${CATS.map(c=>`<button class="chip ${ST.cat===c[0]?"on":""}" data-c="${c[0]}">${c[1]}</button>`).join("")}</div>
+    <div class="chips" id="cols">${[["tous","Toutes couleurs"],["bl","⚪ Blanc"],["ro","🔴 Rouge"],["rs","🌸 Rosé"],["ef","🥂 Bulles"]].map(c=>`<button class="chip ${ST.col===c[0]?"on":""}" data-col="${c[0]}">${c[1]}</button>`).join("")}</div>
+    <div class="row" style="gap:8px;align-items:center"><select id="sort" style="flex:1">
+      <option value="region" ${ST.sort==="region"?"selected":""}>Tri : carte</option>
+      <option value="prix" ${ST.sort==="prix"?"selected":""}>Prix croissant</option>
+      <option value="prixd" ${ST.sort==="prixd"?"selected":""}>Prix décroissant</option></select>
+      <button class="chip ${ST.moy?"on":""}" id="moybtn">⭕ Prix moyen</button>
+      <button class="chip ${ST.fav?"on":""}" id="favbtn">★ Ma sélection (${Object.keys(FAV).filter(k=>FAV[k]).length})</button></div>
+    ${midiNote}
+    <div class="hint" style="margin-top:6px">${list.length} vin(s)</div>
+    <div id="list">${list.map(wineCard).join("")||'<div class="box">Aucun vin trouvé.</div>'}</div>
+    <div class="warn">Prix relus sur ta carte annotée du 10 décembre. Vérifie les prix des vins de Bourgogne (Savigny / Volnay) sur la carte papier avant de les annoncer.</div>`;
+  $("#q").oninput=e=>{ST.q=e.target.value;const pos=e.target.selectionStart;renderCarte();const i=$("#q");i.focus();i.setSelectionRange(pos,pos)};
+  $("#sort").onchange=e=>{ST.sort=e.target.value;renderCarte()};
+  $("#moybtn").onclick=()=>{ST.moy=!ST.moy;renderCarte()};
+  $("#favbtn").onclick=()=>{ST.fav=!ST.fav;renderCarte()};
+  $("#cats").onclick=e=>{const c=e.target.dataset.c;if(c){ST.cat=c;renderCarte()}};
+  $("#cols").onclick=e=>{const c=e.target.dataset.col;if(c){ST.col=c;renderCarte()}};
+  $("#list").onclick=e=>{
+    const f=e.target.closest("[data-fav]");
+    if(f){const id=f.dataset.fav;FAV[id]=!FAV[id];saveFav();renderCarte();return}
+    if(e.target.closest("a"))return;
+    const t=e.target.closest("[data-tog]");
+    if(t){const id=t.dataset.tog;ST.open[id]=!ST.open[id];t.closest(".card").classList.toggle("open")}
+  };
+}
+
+/* ============ CHOISIR ============ */
+const PLATS=[["tous","Peu importe"],["fondue","Fondue"],["raclette","Raclette"],["tartiflette","Tartiflette"],["charcuterie","Charcuterie / diots"],["viande","Viande rouge"],["gibier","Gibier"],["volaille","Volaille / veau"],["poisson","Poisson / fruits de mer"],["fromage","Plateau de fromages"],["apero","Apéritif"],["fete","Occasion / fête"]];
+let CH={plat:"tous",budget:"tous",col:"tous"};
+function renderChoisir(){
+  const sel=(id,opts,val)=>`<select id="${id}">${opts.map(o=>`<option value="${o[0]}" ${val===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select>`;
+  $("#main").innerHTML=`<div class="box sel"><h2>🎯 Trouver le bon vin en 5 secondes</h2>
+    <div class="hint">${ST.mode==="midi"?"Mode midi : on te sort 3 vins sûrs, faciles à expliquer.":"Mode soir : on te propose aussi des vins de découverte et de prestige."}</div>
+    <label>Le plat</label>${sel("cPlat",PLATS,CH.plat)}
+    <label>Budget par bouteille</label>${sel("cBud",[["tous","Peu importe"],["40","Jusqu’à 40 €"],["70","40 à 70 €"],["120","70 à 120 €"],["300","120 à 300 €"],["9999","Plus de 300 €"]],CH.budget)}
+    <label>Couleur</label>${sel("cCol",[["tous","Peu importe"],["bl","Blanc"],["ro","Rouge"],["rs","Rosé"],["ef","Bulles"]],CH.col)}
+    <button class="btn" id="go">Proposer 3 vins</button></div><div id="res"></div>`;
+  ["cPlat","cBud","cCol"].forEach(id=>$("#"+id).onchange=e=>{CH[{cPlat:"plat",cBud:"budget",cCol:"col"}[id]]=e.target.value});
+  $("#go").onclick=choose;
+  if(CH.shown)choose();
+}
+function choose(){
+  CH.shown=true;
+  const B={"40":[0,40],"70":[40,70],"120":[70,120],"300":[120,300],"9999":[300,99999]};
+  let L=WINES.filter(w=>w.c!=="magnum"&&w.c!=="verre"&&priceOf(w)>0);
+  if(CH.col!=="tous")L=L.filter(w=>w.col===CH.col);
+  if(CH.budget!=="tous"){const[a,b]=B[CH.budget];L=L.filter(w=>priceOf(w)>a&&priceOf(w)<=b)}
+  const sc=w=>{let s=0;
+    if(CH.plat!=="tous"){if(w.tg.includes(CH.plat))s+=5;else s-=3}
+    if(ST.mode==="midi"){if(w.fl.includes("m"))s+=3;if(w.fl.includes("v"))s+=1}
+    else{if(w.fl.includes("d"))s+=2;if(w.fl.includes("p"))s+=1}
+    return s};
+  L.sort((a,b)=>sc(b)-sc(a));
+  const top=L.slice(0,3);
+  $("#res").innerHTML=top.length?`<div class="hint">Proposition (clique pour détails) :</div>`+top.map(wineCard).join(""):'<div class="box">Aucun vin ne correspond. Élargis le budget ou la couleur.</div>';
+  $("#res").onclick=e=>{if(e.target.closest("a"))return;const t=e.target.closest("[data-tog]");if(t){const id=t.dataset.tog;ST.open[id]=!ST.open[id];t.closest(".card").classList.toggle("open")}};
+}
+
+
+/* ============ ACCORDS PAR PLAT (carte du midi Adray Télébar) ============ */
+const MENU=[
+ ["Jambons crus, salade savoyarde, croustillant de reblochon",["Planche de jambons crus 19 €","Salade savoyarde petite 13 € / grande 17 €","Croustillant de reblochon, pommes et noix 17 €"],
+  "Un blanc de Savoie vif : « avec la charcuterie et le fromage, un Apremont, léger et frais. »","Le reblochon aime le gras rond de la Roussette ; le vin vif nettoie le palais entre deux bouchées de jambon.",
+  "v:Blanc de Bistr0","Apremont — Clos","Roussette —","Chignin-Bergeron"],
+ ["Terrine de sanglier et foie gras maison, assiette de Grison",["Terrine de sanglier et foie gras maison 21 €","Assiette de Grison aux agrumes 21 €"],
+  "Un rouge souple pour le sanglier : « une Mondeuse, poivrée » ; un blanc rond pour le foie gras : « la Roussette ».","Le foie gras aime un blanc rond et fruité (Roussette, Condrieu) ; le sanglier et le Grison, un rouge frais et poivré. Pose la question : « Plutôt blanc ou rouge ? ».",
+  "v:Mondeuse Rouge","Roussette —","Condrieu","Aloxe-Corton"],
+ ["Salade d’endives au bleu des Causses",["Salade d’endives au bleu des Causses petite 13 € / grande 18 €"],
+  "Un blanc rond : « la Roussette, abricotée, adoucit le bleu. »","Le bleu est salé et fort : il lui faut un blanc avec de la rondeur et du fruit, pas un vin trop sec ou trop acide.",
+  "v:Blanc de Bistr0","Roussette —","Chignin-Bergeron","Condrieu"],
+ ["Asperges vinaigrette",["Asperges, sauce vinaigrette 18 €"],
+  "Un blanc très sec et vif : « un Menetou-Salon, un Sauvignon bien frais. »","La vinaigrette et l’asperge sont difficiles : choisis un blanc aromatique et acide (Sauvignon), jamais de rouge.",
+  "v:Bourgogne Aligoté","Menetou-Salon","Chablis 1er","Lanson — Blanc de Blancs"],
+ ["Œufs et omelettes",["Œufs savoyards, salade","Omelette savoyarde, jambon ou fromage, salade","Omelette aux girolles, salade 23 €"],
+  "Au verre : un Aligoté, vif et pas cher, passe sur tout.","Pour l’omelette aux girolles, un blanc de Bourgogne rond (Saint-Véran) ; pour l’omelette au fromage, la Roussette.",
+  "v:Bourgogne Aligoté","Or Blanc","Saint-Véran","Chignin-Bergeron"],
+ ["Potages, entrée et plat du jour",["Entrée du jour 14 €","Potages du jour 18 €","Plat du jour 25 €"],
+  "Demande d’abord le plat du jour en cuisine, puis rattache-le à une des familles ci-dessous.","Règle simple : léger = blanc vif ; sauce crème = Chardonnay ; viande rouge = Rhône ou Bordeaux.",
+  "v:Bourgogne Aligoté","Apremont — Clos","Crozes-Hermitage","Saint-Véran"],
+ ["Poisson du jour",["Poisson du jour 31 €"],
+  "Un blanc de Bourgogne : « un Chablis, frais et minéral, avec le poisson. »","Règle de la maison : poisson grillé = Jacquère (Apremont) ou Aligoté. Chablis en milieu de gamme.",
+  "v:Bourgogne Aligoté","Apremont — Clos","Chablis 1er","Nuits-Saint-Georges 1er"],
+ ["Côtes d’agneau grillées aux herbes",["Côtes d’agneau grillées aux herbes 31 €"],
+  "Un rouge du Rhône : « un Crozes, poivré, parfait avec l’agneau. »","L’agneau aux herbes aime le Rhône (garrigue) ou un Bordeaux souple : Pauillac et Margaux sont des classiques.",
+  "v:Rouge de Crozes","Crozes-Hermitage","Gigondas","Château Lynch-Moussas"],
+ ["Châteaubriand au jus de Mondeuse",["Châteaubriand au jus de Mondeuse 39 €"],
+  "La Mondeuse dans l’assiette : « et dans le verre, la même Mondeuse, c’est l’accord parfait. »","Le jus est fait avec le cépage de Savoie : le même vin au verre reprend ses arômes (fruits noirs, poivre). La Noire (Château de Mérande) est la version la plus riche.",
+  "v:Mondeuse Rouge","Mondeuse d’Arbin","La Noire","Château Pape Clément"],
+ ["Faux-filet au poivre ou au bleu d’Auvergne",["Faux-filet au poivre 32 €","Faux-filet au bleu d’Auvergne 32 €"],
+  "Un rouge poivré : « un Gigondas, chaleureux, tient tête à la sauce. »","Poivre ou bleu = sauce de caractère : il faut un vin puissant. Le Châteauneuf-du-Pape ou le Cornas encaissent très bien.",
+  "v:Rouge B de Maucaillou","Gigondas","Château Phélan Ségur","Cornas"],
+ ["Filet mignon de porc aux pommes",["Filet mignon de porc aux pommes 29 €"],
+  "Un blanc rond : « le Chignin-Bergeron, abricot, va très bien avec les pommes. »","Le porc et les pommes aiment un blanc rond et fruité ; si le client veut du rouge, un Beaujolais cru (Juliénas) léger.",
+  "v:Blanc de Bistr0","Roussette —","Chignin-Bergeron","Condrieu"],
+ ["Escalope de veau à la crème du Télébar",["L’escalope de veau à la crème du Télébar 35 €"],
+  "Un blanc rond : « un Saint-Véran, avec la crème et les champignons. »","Sauce crème et champignons = Chardonnay rond. Pour un rouge : Pinot noir léger de Bourgogne.",
+  "v:Blanc de Bistr0","Roussette —","Saint-Véran","Nuits-Saint-Georges 1er"],
+ ["Spécialités savoyardes (diots, pormonier, reblochon gratiné)",["Assiette de Robert : diot et pormonier, crozets 26 €","Gratinée de reblochon, crozets et lardons 26 €","Crozets à la savoyarde 16 €"],
+  "La Mondeuse, c’est le vin de ce plat : « elle est poivrée, ça fait le plus beau mariage. »","Si le client préfère le blanc : Roussette. L’acidité nettoie le gras du fromage et de la crème.",
+  "v:Mondeuse Rouge","Mondeuse d’Arbin","La Noire","Saint-Joseph"],
+ ["Penne au gorgonzola et noix",["Penne au gorgonzola et noix 19 €"],
+  "Un blanc rond qui contient le fromage : « le Chignin-Bergeron, avec les noix. »","Gorgonzola + noix = vin riche et rond (blanc).",
+  "v:Blanc de Bistr0","Roussette —","Chignin-Bergeron","Condrieu"],
+ ["Plats végétariens (steak végétal, tofu laqué, légumes d’hiver)",["Steak végétal, lentilles, haricots rouges, pois chiches, épices 24 €","Tofu laqué et sa poêlée de légumes 21 €","Assiette de divers légumes d’hiver 19 €"],
+  "Pour le steak épicé : « un Chiroubles, rouge léger et frais » ; pour le tofu laqué : un rosé ou un blanc frais.","Le steak végétal est épicé : un Gamay frais passe très bien. Le tofu laqué (sauce sucrée-salée) aime un blanc aromatique (Condrieu, Menetou-Salon) ou un rosé.",
+  "v:Rosé de Provence","Menetou-Salon","Chiroubles","Condrieu"],
+ ["Assiette de fromages",["Assiette de fromages","Faisselle de fromage frais, nature ou coulis de fruits rouges"],
+  "Du fromage de Savoie, un vin de Savoie : « une Roussette, ou la Mondeuse si vous préférez le rouge. »","Fromages affinés (beaufort, reblochon) = Roussette ou Pinot noir ; pas de rouge très tannique.",
+  "v:Mondeuse Rouge","Roussette —","Savigny","Barbaresco"],
+ ["Desserts",["Tartes (myrtilles, citron), crème brûlée, marquise au chocolat, royal au chocolat, nougat glacé, gaufre, glaces et sorbets, fruits au marc de Savoie…"],
+  "Il n’y a pas de vin doux sur la carte : propose plutôt un café ou un digestif (marc de Savoie).","Pour un client qui veut fêter : le Drappier Rosé (95 €) fonctionne avec les fruits rouges (nougat glacé) et les desserts aux fruits.",
+  "v:Rosé de Provence","","Drappier — Rosé","Lanson — Vintage"]
+];
+function findW(k){
+  if(!k)return null;
+  if(k.startsWith("v:")){const p=k.slice(2);return WINES.find(w=>w.c==="verre"&&w.n.startsWith(p))}
+  return WINES.find(w=>w.c!=="verre"&&w.c!=="magnum"&&w.n.startsWith(k));
+}
+function reglesHtml(){return `<div class="box"><h2>📒 Les règles de la maison</h2>
+  <div class="hint">Tes notes de formation, en un coup d’œil.</div>
+  <h3>Entrée</h3>
+  <ul><li>Entrée rouge → vin rouge.</li><li>Entrée blanche → vin blanc ou rosé.</li><li>Entrée grasse → vin gras (rond).</li><li>Entrée légère → vin léger.</li></ul>
+  <h3>Plat</h3>
+  <table><tr><td>Raclette / fondue</td><td>Roussette ou Apremont</td></tr>
+  <tr><td>Poisson grillé</td><td>Jacquère (Apremont) ou Aligoté</td></tr>
+  <tr><td>Escalope, crème</td><td>Roussette ou Saint-Véran</td></tr>
+  <tr><td>Entrecôte / faux-filet</td><td>Saint-Estèphe ou Gigondas</td></tr></table>
+  <h3>Bordeaux : rive droite / rive gauche</h3>
+  <ul><li><b>Rive droite</b> : Pomerol, Saint-Émilion.</li><li><b>Rive gauche</b> : Médoc, Margaux (Saint-Estèphe, Pauillac, Saint-Julien…).</li></ul>
+  <h3>Bordeaux : lire l’étiquette (1er, 2ᵉ, 3ᵉ vin)</h3>
+  <ul><li><b>C de Calon-Ségur</b> (2ᵉ vin du grand cru, ou 3ᵉ vin selon le cahier : à confirmer) : légèreté.</li><li><b>Margaux, Baron de Brane</b> (2ᵉ vin) : profondeur, structure.</li><li><b>Château Phélan Ségur</b> (1ᵉʳ vin).</li></ul>
+  <h3>Bourgogne</h3>
+  <ul><li>Blanc : <b>Aligoté</b> (entrée de gamme, léger, acide) · <b>Chablis</b> (milieu de gamme, léger, acide) · <b>Saint-Véran</b> (rond, gras).</li>
+  <li>Rouge : <b>Savigny-lès-Beaune</b> (fruité, léger) · <b>Pommard</b> (charpenté, profond, structuré).</li></ul>
+  <h3>⭕ Prix moyen (les prix entourés sur ta carte)</h3>
+  <ul><li>Savoie : Apremont 38 €, Chignin-Bergeron 45 €, Roussette 39 €.</li><li>Bordeaux : Phélan Ségur 135 €, C de Calon-Ségur 52 €, Clos de l’Oratoire 91 €, Baron de Brane 68 €.</li><li>Rhône : Gigondas 52 €, Saint-Joseph 45 €, Cornas 68 €.</li></ul>
+  <h3>Vallée du Rhône</h3>
+  <ul><li>Blanc : <b>Condrieu</b> (rond, ample), Jaboulet.</li>
+  <li>Rouge : <b>Saint-Joseph</b> (poivré, tannin, violette) · <b>Gigondas</b> (ensoleillé).</li></ul></div>`}
+function menuHtml(){
+  const L=["🥂 Au verre","💶 Petit budget","⭐ Milieu de gamme","👑 Se faire plaisir"];
+  return `<div class="box"><h2>🍽️ Accords avec la carte des plats</h2>
+    <div class="hint">Carte du restaurant de l’hôtel Adray Télébar (Méribel les Allues), photographiée le 10 décembre 2026. Quelques prix de la photo sont à relire (marqués sans prix ou à vérifier). Les plats enfants et les accompagnements (frites, haricots verts, endives poêlées) sont sans accord. Touche un vin pour le retrouver dans la Carte.</div></div>`+
+  MENU.map(g=>{
+    const rows=[4,5,6,7].map((i,j)=>{const w=findW(g[i]);if(!w)return "";
+      const pr=w.p||w.p37;
+      return `<tr><td>${L[j]}</td><td><a href="#" data-goto="${w.id}">${esc(w.n)}</a></td><td class="price">${eur(pr)}</td></tr>`}).join("");
+    return `<div class="box"><h3>${esc(g[0])}</h3>
+      <div class="hint">${g[1].map(esc).join(" · ")}</div>
+      <div class="q">${ST.mode==="midi"?"⚡ <b>10 secondes :</b> "+esc(g[2]):"🕯️ <b>Pour expliquer :</b> "+esc(g[3])}</div>
+      <table>${rows}</table></div>`}).join("");
+}
+
+/* ============ ACCORDS ============ */
+function renderPlats(){
+  $("#main").innerHTML=reglesHtml()+menuHtml()+`
+  <div class="box"><h2>🧀 Accords de station (savoyards)</h2>
+   <table><tr><th>Plat</th><th>Vin conseillé</th></tr>
+    <tr><td><b>Fondue savoyarde</b></td><td>Apremont, Or Blanc, Roussette, Aligoté. Le blanc sec et vif <i>coupe</i> le fromage. En groupe : magnum d’Apremont (65 €).</td></tr>
+    <tr><td><b>Raclette</b></td><td>Mondeuse (35 €) ou Juliénas / Chiroubles à servir frais. Blanc : Apremont ou Aligoté.</td></tr>
+    <tr><td><b>Tartiflette</b></td><td>Roussette de Savoie (39 €), Chignin-Bergeron (45 €).</td></tr>
+    <tr><td><b>Charcuteries / diots</b></td><td>Mondeuse, Crozes-Hermitage, Beaujolais crus, rosé de Provence.</td></tr>
+    <tr><td><b>Pierrade, viande rouge</b></td><td>Crozes, Gigondas, Cornas, Pomerol, Margaux, Pommard.</td></tr>
+    <tr><td><b>Gibier / civet</b></td><td>Cornas, Côte-Rôtie, Pauillac, Clos de Vougeot, Barolo.</td></tr>
+    <tr><td><b>Poisson du lac (omble, féra)</b></td><td>Chignin-Bergeron, Roussette, Chablis, Saint-Véran.</td></tr>
+    <tr><td><b>Fruits de mer, huîtres</b></td><td>Chablis 1er cru, Lanson Blanc de Blancs, Menetou-Salon.</td></tr>
+    <tr><td><b>Volaille crémée, veau</b></td><td>Condrieu, Nuits-Saint-Georges blanc, Aloxe-Corton rouge, Saint-Véran.</td></tr>
+    <tr><td><b>Plateau de fromages</b></td><td>Roussette, Pinot noir de Beaune, Saint-Émilion, Barbaresco.</td></tr>
+    <tr><td><b>Desserts</b></td><td>Rosé Drappier, champagne demi-sec si disponible.</td></tr>
+   </table></div>
+  <div class="box"><h2>La règle d’or de l’accord</h2>
+   <p>Selon ta fiche de formation : <b>Couleur, Texture, Écho aromatique, Température, Local, Opposition</b>.</p>
+   <ul><li><b>1 entrée</b> (option végétarienne) / <b>1 plat</b> (option végétarienne) / <b>1 dessert ou fromage</b> : <b>3 accords mets-vins différents</b>.</li>
+   <li>Clef de l’accord : pièce principale + origine, cuisson, sauce ou liant, accompagnement.</li>
+   <li>En station : le plus simple est « local avec local » : fromage de Savoie = vin de Savoie.</li></ul></div>`;
+  $("#main").onclick=e=>{const a=e.target.closest("[data-goto]");if(!a)return;e.preventDefault();
+    const w=WINES[+a.dataset.goto];ST.tab="carte";ST.q=w.n.split(" — ")[0].split(" 20")[0];ST.cat="tous";ST.col="tous";ST.open[w.id]=true;render()};
+}
+
+/* ============ MÉTHODE ============ */
+function renderMethode(){
+  $("#main").innerHTML=`
+  <div class="box"><h2>👁️ Analyse sensorielle (rappel)</h2>
+   <h3>1 · Visuel (la vue)</h3>
+   <ul><li>Robe : blanc = jaune pâle → jaune doré ; rouge = framboise, rubis, grenat, avec ou sans reflets violine.</li>
+   <li>Limpide ou voilé (non filtré) ; brillant ou terne ; fluide ou visqueux.</li>
+   <li>Larmes / jambes : fines et rapides ou épaisses et lentes.</li>
+   <li><i>Conclusion :</i> jeunesse / évolué ; fraîcheur / richesse ; vinification conventionnelle ou moins interventionniste.</li></ul>
+   <h3>2 · Olfactif (l’odorat)</h3>
+   <ul><li>1er contact : état du vin (bouchonné, oxydé, réduction, souris, brett…).</li>
+   <li>1er nez : famille aromatique principale, sans agiter le verre.</li>
+   <li>2e nez : après agitation, y a-t-il des changements ? (l’oxygénation est un plus ou pas).</li>
+   <li>Registre aromatique : fruits des vergers, fruits à noyaux, fleurs, épices…</li>
+   <li>Présence de bois (fumé, toasté, vanillé, noix de coco) ?</li>
+   <li><i>Conclusion :</i> nez élégant / complexe ; élevage sous-bois ou cuve inox ; équilibre sur fraîcheur ou maturité.</li></ul>
+   <h3>3 · Gustatif (le toucher + le goût)</h3>
+   <ul><li>Attaque : franche, équilibrée ou suave.</li>
+   <li>Équilibre : acidité (élevée / moyenne / basse), alcool (faible / modéré / élevé), matière (légère / modérée / riche), tanins (fins, souples, accrocheurs), tactile du bois.</li>
+   <li>Rétro-olfaction (en lien avec l’odorat).</li>
+   <li>Longueur en bouche : en secondes, de 1 à 9 ; très souvent en lien avec un élevage long.</li></ul></div>
+
+  <div class="box"><h2>🧑‍🍳 Recommandations du sommelier</h2>
+   <ul><li><b>Définir le prix HT</b> (prix HT CHR).</li>
+   <li><b>Contexte de restauration</b> : où déguster ce style de vin.</li>
+   <li><b>Devenir</b> : vendre le vin dès aujourd’hui ou le garder pour plus tard.</li></ul>
+   <h3>Garde du vin</h3>
+   <table><tr><td>Blanc, effervescent</td><td>0–2 ans · 3–5 · 5–10</td></tr>
+   <tr><td>Rouge, liquoreux</td><td>0–2 · 3–5 · 5–10 · 10+ ans à l’éternité</td></tr></table>
+   <h3>Verrerie & service</h3>
+   <ul><li>Service bouteille, carafer, décanter, panier, ouverture pince à Porto, service à la pipette, coravin.</li>
+   <li>Verrerie : style, largeur du gobelet, soufflé bouche ou machine.</li></ul>
+   <h3 class="temp">Températures de service</h3>
+   <div class="temp"><span>6–8°</span><span>8–10°</span><span>10–12°</span><span>12–14°</span><span>14–16°</span><span>16–18°</span></div>
+   <div class="hint">Bulles 6–8 · blancs légers / rosés 8–10 · blancs riches 10–12 · rouges légers 14–16 · grands rouges 16–18. En chalet chauffé, le vin monte vite : seau à glace sur la table pour les blancs.</div></div>
+
+  <div class="box"><h2>🌸 Roue des arômes (Côtes du Rhône)</h2>
+   <table>
+    <tr><td><b>Fleurs</b></td><td>acacia, chèvrefeuille, fleurs blanches / jaunes, fleur d’oranger, tisane, genêt, jasmin, rose, violette</td></tr>
+    <tr><td><b>Fruits frais</b></td><td>agrumes, banane, coing, fruits blancs, fruits des bois, fruits exotiques, fruits jaunes, fruits rouges</td></tr>
+    <tr><td><b>Fruits secs & confits</b></td><td>amande, datte, écorce d’orange, figue sèche, kirsch, noisette, noix, noyau, raisins secs</td></tr>
+    <tr><td><b>Fruits cuits</b></td><td>fruits compotés, fruits cuits, confiturés, pruneaux</td></tr>
+    <tr><td><b>Végétaux</b></td><td>citronnelle, feuille de cassis, foin coupé, fougère, herbe coupée, menthe, plante à tisane, tabac blond</td></tr>
+    <tr><td><b>Sous-bois</b></td><td>champignons, humus, mousse, sous-bois, terre mouillée, truffe</td></tr>
+    <tr><td><b>Animales</b></td><td>cuir, faune, foxé, fourrure, gibier, musc, venaison, viande</td></tr>
+    <tr><td><b>Empyreumatiques</b></td><td>bois brûlé, brûlé, cacao, café, chocolat, fumé, grillé, pain grillé, torréfaction</td></tr>
+    <tr><td><b>Balsamiques</b></td><td>anisée, cèdre, cire d’abeille, eucalyptus, genièvre, résineux</td></tr>
+    <tr><td><b>Boisés</b></td><td>bois vert, chêne frais, fût neuf, vanille</td></tr>
+    <tr><td><b>Épices & aromates</b></td><td>cannelle, genièvre, girofle, muscade, poivre ; garrigues : fenouil, laurier, romarin, thym, olive noire</td></tr>
+    <tr><td><b>Minéraux</b></td><td>craie, iode, mine de crayon, pétrole, pierre à fusil, silex</td></tr>
+    <tr><td><b>Autres</b></td><td>beurre, bière, caramel, cidre, laitage, levure, miel, réglisse</td></tr>
+   </table></div>`;
+}
+
+/* ============ PHRASES ============ */
+function renderScripts(){
+  $("#main").innerHTML=`
+  <div class="box"><h2>📋 Mentions obligatoires</h2>
+   <p class="hint">Avant d’annoncer un vin au client :</p>
+   <ul><li><b>AOP / IGP</b> : l’appellation du vin.</li><li><b>Centilitrage</b> : 12,5 cl · 37,5 cl · 75 cl · 150 cl (magnum).</li>
+   <li><b>Prix TTC, service compris.</b></li></ul></div>
+  <div class="box"><h2>⚡ Service du MIDI — 15 secondes max</h2>
+   <p class="hint">Beaucoup de monde, peu de temps. Une seule question, une seule proposition, un seul verre ou bouteille.</p>
+   <ul><li><b>Pose 1 question :</b> « Plutôt blanc ou rouge ? Et vous mangez quoi ? »</li>
+   <li><b>Propose 1 vin (pas 5) :</b> « Avec la fondue, je vous conseille l’Apremont, léger, vif, 38 €. »</li>
+   <li><b>Si hésitation :</b> « Je vous le fais goûter ? » ou propose <b>un verre</b> (7 à 11 €).</li>
+   <li><b>Pour 2 pers. :</b> demi-bouteille (Labégorce 39 €, Carmes Haut-Brion 45 €).</li>
+   <li><b>Groupe de 6+ :</b> magnum d’Apremont (65 €) ou Lagrange (125 €).</li>
+   <li><b>Pour finir vite :</b> « Je vous apporte la bouteille tout de suite ? »</li></ul>
+   <h3>Valeurs sûres midi</h3>
+   <ul><li>Fondue / raclette : <b>Apremont 38 €</b>, Aligoté 39 €, Mondeuse 35 €.</li>
+   <li>Poisson : <b>Chablis 55 €</b>, Menetou-Salon 32 €.</li>
+   <li>Viande : <b>Crozes 36 €</b>, Saint-Joseph 45 €.</li>
+   <li>Rosé / terrasse : <b>Grain de glace 33 €</b>, M de Minuty 44 €.</li>
+   <li>Bulles : <b>Drappier 90 €</b>, Lanson Black Reserve 110 €.</li></ul></div>
+
+  <div class="box"><h2>🕯️ Service du SOIR — raconter, faire découvrir</h2>
+   <ul><li><b>Accueil / apéritif :</b> « Une coupe de champagne pour commencer ? Notre Drappier est sans soufre ajouté, très pur. »</li>
+   <li><b>Question de goûts :</b> « Vous aimez les vins plutôt légers et frais, ou pleins et puissants ? »</li>
+   <li><b>Question de budget, avec élégance :</b> « Vous aviez une fourchette en tête ? » (jamais « combien voulez-vous mettre »).</li>
+   <li><b>Histoire :</b> une phrase qui fait mouche (« Palmer a plus de Merlot que n’importe quel Margaux », « le Clos de Vougeot est entouré d’un mur de moines depuis 800 ans »).</li>
+   <li><b>Découverte :</b> « Je peux vous faire goûter une Mondeuse, le rouge de Savoie ? »</li>
+   <li><b>Service :</b> présenter l’étiquette, ouvrir devant le client, faire goûter, carafer les jeunes grands vins (Angélus 2020, Cornas, Côte-Rôtie), vieillards doucement (Duhart-Milon 2000).</li></ul></div>
+
+  <div class="box"><h2>📈 Monter en gamme sans forcer</h2>
+   <ul><li><b>Le « petit cran » :</b> client sur Crozes 36 € → « Saint-Joseph à 45 € : plus fin, plus frais. »</li>
+   <li><b>Du Bordeaux de prestige :</b> « Lynch-Bages 2012 à 390 €, c’est un cinquième cru qui joue comme un deuxième. »</li>
+   <li><b>Le vin d’âge :</b> « Duhart-Milon 2000 à 370 € : un grand millésime, aujourd’hui à son sommet. »</li>
+   <li><b>La découverte :</b> « Un blanc de Nuits-Saint-Georges, c’est rare. »</li>
+   <li><b>Alternative moins chère :</b> toujours proposer le « second vin » (Dame de Montrose 98 €, Echo de Lynch-Bages) du grand nom.</li></ul></div>
+
+  <div class="box"><h2>🇬🇧 In English (guests)</h2>
+   <ul><li>« Red or white? What are you having for dinner? »</li>
+   <li>« For the fondue I recommend Apremont: light, crisp, local Savoie. »</li>
+   <li>« This is a great vintage, ready to drink now. »</li>
+   <li>« Shall I decant it for you? It will open up beautifully. »</li>
+   <li>« We also have it by the glass, 12.5 cl. »</li></ul></div>
+
+  <div class="box"><h2>⚠️ À éviter</h2>
+   <ul><li>Ne jamais dire « le moins cher ».</li>
+   <li>Ne pas proposer plus de 2 vins à la fois.</li>
+   <li>Ne pas inventer : si tu ne sais pas, dis « je vous le fais goûter » ou « je vais demander au chef ».</li>
+   <li>Ne pas dépasser le budget que le client a laissé entendre.</li></ul></div>`;
+}
+
+/* ============ SOURCES ============ */
+function renderSources(){
+  const REG=[
+   ["Champagne","https://www.champagne.fr","Comité Champagne"],
+   ["Bourgogne","https://www.bourgogne-wines.com","Bureau interprofessionnel (BIVB)"],
+   ["Bordeaux","https://www.bordeaux.com","Conseil interprofessionnel (CIVB)"],
+   ["Vallée du Rhône","https://www.vins-rhone.com","Inter Rhône"],
+   ["Provence","https://www.vinsdeprovence.com","Conseil interprofessionnel des vins de Provence"]];
+  const prods=[];const seen={};
+  WINES.forEach(w=>{const k=w.prod;if(!k||seen[k]||k.includes("confirmer")||k==="Maison")return;seen[k]=1;prods.push(w)});
+  $("#main").innerHTML=`
+  <div class="box"><h2>🔗 Sources par région</h2>
+   <p class="hint">Sites officiels des grandes régions viticoles (à lire pour connaître le style, les cépages, les millésimes).</p>
+   <div class="links">${REG.map(r=>`<a href="${r[1]}" target="_blank" rel="noopener">${r[0]}</a>`).join("")}
+   <a href="${gsearch("Vins de Savoie interprofession Apremont Chignin Roussette Mondeuse")}" target="_blank" rel="noopener">Savoie (recherche)</a>
+   <a href="${gsearch("Languedoc Pic Saint-Loup Terrasses du Larzac appellation site officiel")}" target="_blank" rel="noopener">Languedoc (recherche)</a>
+   <a href="${gsearch("Piémont Barolo Barbaresco Consorzio site officiel")}" target="_blank" rel="noopener">Piémont (recherche)</a>
+   <a href="${gsearch("Patrimonio Corse appellation vins")}" target="_blank" rel="noopener">Corse (recherche)</a></div></div>
+  <div class="box"><h2>🏡 Domaines et maisons de la carte</h2>
+   <p class="hint">Les sites officiels que je connais sont directs ; pour les autres, un lien de recherche te mène à leur site. À toi de vérifier : les domaines peuvent changer d’adresse.</p>
+   <table>${prods.map(w=>{
+     const off=w.site&&URLS[w.site]?`<a href="${URLS[w.site]}" target="_blank" rel="noopener">site</a> · `:"";
+     return `<tr><td>${esc(w.prod)}</td><td>${off}<a href="${gsearch(w.prod+" "+w.ap+" site officiel")}" target="_blank" rel="noopener">recherche</a></td></tr>`}).join("")}</table></div>
+  <div class="box"><h2>À savoir</h2>
+   <p>Les fiches « histoire » sont des repères de formation générale. Les cépages et producteurs marqués « à confirmer » viennent d’une carte photographiée : vérifie auprès de ton chef ou sur l’étiquette avant de les annoncer au client.</p></div>`;
+}
+
+/* ============ NAVIGATION ============ */
+function render(){
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===ST.tab));
+  document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("on",b.dataset.m===ST.mode));
+  ({carte:renderCarte,choisir:renderChoisir,plats:renderPlats,methode:renderMethode,scripts:renderScripts,sources:renderSources})[ST.tab]();
+  window.scrollTo(0,0);
+}
+$("#nav").onclick=e=>{const b=e.target.closest("button");if(b){ST.tab=b.dataset.t;location.hash=ST.tab;render()}};
+$("#mode").onclick=e=>{const b=e.target.closest("button");if(b){ST.mode=b.dataset.m;try{localStorage.setItem("cave.mode",ST.mode)}catch(_){}
+  const y=scrollY;render();scrollTo(0,y)}};
+const h=location.hash.slice(1);if(["carte","choisir","plats","methode","scripts","sources"].includes(h))ST.tab=h;
+render();
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
